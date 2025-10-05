@@ -1,0 +1,81 @@
+# ---- Project: BNSF Rail (Python + Geo) ----
+
+# Do not commit local datasets
+# Keep the folder in Git (see data/.gitkeep), but ignore its contents
+/data/**
+!/data/.gitkeep
+
+# Optional scratch/output dirs (uncomment/create as needed)
+# /outputs/**
+# /tmp/**
+# /scratch/**
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Type checking / tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pyre/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ---- Editors / OS ----
+# VS Code: keep select files, ignore the rest
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---- Geospatial scratch artifacts (if produced in scratch dirs) ----
+# Prefer writing intermediates to outputs/ or tmp/; if you do, uncomment the section at top
+# and keep these extensions ignored within those directories.
+# Shapefile sidecars
+# *.shp
+# *.shx
+# *.dbf
+# *.prj
+# *.cpg
+# *.sbn
+# *.sbx
+# *.qix
+# GeoTIFF and rasters
+# *.tif
+# *.tiff
+# *.vrt
+# Other common vector files
+*.geojson
+# *.gml
+# *.kml
+# *.gdb
+*.gpkg

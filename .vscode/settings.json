@@ -1,0 +1,20 @@
+{
+  // Scope Copilot to this workspace and enable inline suggestions
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": true,
+    "markdown": true,
+    "scminput": false
+  },
+  "github.copilot.inlineSuggest.enable": true,
+  "github.copilot.chat.terminal": "integrated",
+
+  // Python: prefer the local virtual environment created by `uv venv`
+  "python.defaultInterpreterPath": ".venv/bin/python",
+
+  // Linting/formatting basics (lightweight, avoid heavy frameworks)
+  "editor.formatOnSave": true,
+  "python.analysis.typeCheckingMode": "basic",
+"python.analysis.autoImportCompletions": true,
+"livePreview.defaultPreviewPath": "/rail_network_interactive.html"
+}

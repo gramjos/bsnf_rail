@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BNSF Rail Network - Interactive Map</title>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading">Loading BNSF Rail Network...</div>
+
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Floating Action Button -->
+    <button
+      id="attr-fab"
+      onclick="toggleAttrTable()"
+      title="Open Attribute Table"
+    >
+      📊
+    </button>
+
+    <!-- Attribute Table Panel -->
+    <div id="attr-table-panel">
+      <div class="table-header">
+        <h3>
+          BNSF Rail Network Attribute Table (<span id="feature-count">0</span>
+          features)
+        </h3>
+        <button class="close-btn" onclick="toggleAttrTable()">Close ✕</button>
+      </div>
+
+      <input
+        type="text"
+        id="search-box"
+        placeholder="Search table..."
+        onkeyup="filterTable()"
+      />
+
+      <div style="overflow: auto; height: calc(100% - 120px)">
+        <table id="data-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">FRAARCID ▼</th>
+              <th onclick="sortTable(1)">STATEAB ▼</th>
+              <th onclick="sortTable(2)">CNTYFIPS ▼</th>
+              <th onclick="sortTable(3)">RROWNER1 ▼</th>
+              <th onclick="sortTable(4)">TRKRGHTS1 ▼</th>
+              <th onclick="sortTable(5)">DIVISION ▼</th>
+              <th onclick="sortTable(6)">BRANCH ▼</th>
+              <th onclick="sortTable(7)">TRACKS ▼</th>
+              <th onclick="sortTable(8)">MILES ▼</th>
+              <th onclick="sortTable(9)">NET ▼</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Leaflet JS Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Table Interactions Module -->
+    <script src="table-interactions.js"></script>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+  </body>
+</html>
