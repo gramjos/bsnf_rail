@@ -2,16 +2,22 @@
 const map = L.map('map').setView([37.91, -104.66], 5);
 
 // Add OpenStreetMap tiles
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors'
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    subdomains: 'abcd',
+    maxZoom: 20
 }).addTo(map);
 
 // Add scale control
 L.control.scale().addTo(map);
 
+// Global variables for rail data and layers (accessible by other modules)
 let railData = null;
 let railLayer = null;
 let symbolLayer = null;
+
+// Make railData available globally for charts panel
+window.railData = null;
 
 // Helper function to calculate midpoint of a LineString
 function getLineMidpoint(coordinates) {
@@ -61,6 +67,7 @@ fetch('data/bnsf_rail.geojson')
     .then(response => response.json())
     .then(data => {
         railData = data;
+        window.railData = data; // Make available globally for charts panel
         document.getElementById('loading').style.display = 'none';
         document.getElementById('feature-count').textContent = data.features.length;
         
@@ -115,26 +122,6 @@ fetch('data/bnsf_rail.geojson')
             // Note: coordinates are [lng, lat], Leaflet expects [lat, lng]
             const lat = midpoint[1];
             const lng = midpoint[0];
-            const [width, height] = getRectangleDimensions(miles, map.getZoom());
-            const bounds = getRectangleBounds(lat, lng, width, height, map);
-            
-            const rectangle = L.rectangle(bounds, {
-                color: '#ff6b6b',
-                fillColor: '#ff6b6b',
-                fillOpacity: 0.4,
-                weight: 2,
-                opacity: 0.8
-            });
-            
-            // Store the base coordinates and miles for updating on zoom
-            rectangle._baseLatLng = [lat, lng];
-            rectangle._miles = miles;
-            
-            // Add tooltip showing miles
-            rectangle.bindTooltip(`${miles.toFixed(2)} miles`, {
-                permanent: false,
-                direction: 'top'
-            });
             
             // Add popup with same info as line
             const props = feature.properties;
@@ -148,30 +135,11 @@ fetch('data/bnsf_rail.geojson')
                     </table>
                 </div>
             `;
-            rectangle.bindPopup(popupHTML);
             
-            rectangles.push(rectangle);
         });
         
         // Group rectangles in a layer
         symbolLayer = L.layerGroup(rectangles).addTo(map);
-        
-        // Update rectangle sizes when zoom changes
-        map.on('zoomend', function() {
-            const zoom = map.getZoom();
-            symbolLayer.eachLayer(function(rectangle) {
-                // Get stored data
-                const miles = rectangle._miles;
-                const [lat, lng] = rectangle._baseLatLng;
-                
-                // Recalculate dimensions and bounds
-                const [width, height] = getRectangleDimensions(miles, zoom);
-                const bounds = getRectangleBounds(lat, lng, width, height, map);
-                
-                // Update the rectangle bounds
-                rectangle.setBounds(bounds);
-            });
-        });
         
         // Populate attribute table (first 1000 features)
         populateAttributeTable(data.features.slice(0, 1000));

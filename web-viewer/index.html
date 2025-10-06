@@ -21,13 +21,22 @@
     <!-- Map Container -->
     <div id="map"></div>
 
-    <!-- Floating Action Button -->
+    <!-- Floating Action Button - Attribute Table -->
     <button
       id="attr-fab"
       onclick="toggleAttrTable()"
       title="Open Attribute Table"
     >
       📊
+    </button>
+
+    <!-- Floating Action Button - Charts -->
+    <button
+      id="charts-fab"
+      onclick="toggleChartsPanel()"
+      title="Open Charts Panel"
+    >
+      📈
     </button>
 
     <!-- Attribute Table Panel -->
@@ -70,8 +79,28 @@
       </div>
     </div>
 
+    <!-- Charts Panel -->
+    <div id="charts-panel">
+      <div class="panel-header">
+        <h3>BNSF Rail Network Data Visualizations</h3>
+        <button class="close-btn" onclick="toggleChartsPanel()">Close ✕</button>
+      </div>
+
+      <div class="charts-container">
+        <div class="chart-wrapper">
+          <div id="state-chart" class="chart"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- Leaflet JS Library -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Table Resize Module -->
+    <script src="table-resize.js"></script>
+
+    <!-- Charts Panel Module -->
+    <script src="charts-panel.js"></script>
 
     <!-- Table Interactions Module -->
     <script src="table-interactions.js"></script>
